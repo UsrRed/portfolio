@@ -1,4 +1,5 @@
 import { ref, watchEffect } from 'vue'
+import { descriptionTag } from '../head'
 import { en } from '../i18n/en'
 
 export type Lang = 'fr' | 'en'
@@ -19,10 +20,12 @@ function initialLang(): Lang {
 
 const lang = ref<Lang>(initialLang())
 
-// Textes français du <head> : ceux d'index.html, lus avant toute modification.
-const descriptionTag = document.querySelector<HTMLMetaElement>('meta[name="description"]')
 const head = {
-  fr: { title: document.title, description: descriptionTag?.content ?? '' },
+  fr: {
+    title: 'Yohann Denoyelle — Réseaux & Télécommunications | Portfolio',
+    description:
+      'Portfolio de Yohann Denoyelle, étudiant en BUT Réseaux & Télécommunications : compétences en réseaux, cybersécurité et développement, projets, formations et expériences. CV téléchargeable en PDF.',
+  },
   en: {
     title: 'Yohann Denoyelle — Networks & Telecommunications | Portfolio',
     description:
@@ -33,7 +36,7 @@ const head = {
 watchEffect(() => {
   document.documentElement.lang = lang.value
   document.title = head[lang.value].title
-  if (descriptionTag) descriptionTag.content = head[lang.value].description
+  descriptionTag.content = head[lang.value].description
 })
 
 function setLang(value: Lang) {

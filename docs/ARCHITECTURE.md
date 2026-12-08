@@ -15,6 +15,7 @@ frontend/                SPA Vue 3 + Vite + TS (deps: vue, vue-router)
                          DetailModal, EditModal, AddProjectModal, ImageCropModal, ImageUploadField, CvPrint
   src/controllers/useDataController.ts  charge les données (data/loading/error/fetchData)
   src/composables/       useAdmin.ts (VITE_ENABLE_ADMIN, adminMode), useScrollReveal.ts, useI18n.ts (FR/EN, langue du navigateur ou choix mémorisé ; traductions dans src/i18n/en.ts, indexées par le texte français)
+  build/obfuscation.ts    plugin Vite (build seul) : classes CSS opaques, JS obfusqué ; index.html vide, <head> posé par src/head.ts, public/apercu.html servi aux robots de partage (nginx.conf)
   src/directives/vReveal.ts
   src/services/api.service.ts  classe statique ApiService (fetch vers /api)
 db/structure/            init.sql (tables) + migration_2026-07-14_*.sql
