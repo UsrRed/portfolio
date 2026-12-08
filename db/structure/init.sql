@@ -26,7 +26,8 @@ INSERT INTO schema_migrations (filename) VALUES
     ('migration_2026-12-08_certification_competence.sql'),
     ('migration_2026-12-08_reseaux_securises.sql'),
     ('migration_2026-12-08_reseaux_securises_vlan.sql'),
-    ('migration_2026-12-08_orange_sans_professionnalisation.sql');
+    ('migration_2026-12-08_orange_sans_professionnalisation.sql'),
+    ('migration_2026-12-08_espagnol_debutant.sql');
 
 -- Create Person table
 CREATE TABLE person (
@@ -179,7 +180,7 @@ INSERT INTO skill (domain_id, name, image_url, details) VALUES
 INSERT INTO language (person_id, name, level, image_url, certification_url) VALUES 
 (1, 'Français', 'Langue natale', '/images/drapeau_francais.jpeg', NULL),
 (1, 'Anglais', 'Certification B1', '/images/drapeau_anglais.jpeg', '/docs/certification_cambridge.pdf'),
-(1, 'Espagnol', 'Des notions', '/images/drapeau_espagnol.jpeg', NULL);
+(1, 'Espagnol', 'Débutant', '/images/drapeau_espagnol.jpeg', NULL);
 
 -- Hobbies
 INSERT INTO hobby (person_id, name, image_url) VALUES 

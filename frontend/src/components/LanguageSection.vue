@@ -99,7 +99,7 @@ const levelToPercent: Record<string, number> = {
   'Certification B1': 58,
   'A2': 40,
   'A1': 25,
-  'Des notions': 20,
+  'Débutant': 20,
 }
 
 function getPercent(level: string): number {
@@ -167,7 +167,7 @@ function getPercent(level: string): number {
       </div>
       <div class="form-field">
         <label class="field-label">Niveau</label>
-        <input class="field-input" v-model="form.level" placeholder="ex: B1, Langue natale, Des notions…" />
+        <input class="field-input" v-model="form.level" placeholder="ex: B1, Langue natale, Débutant…" />
       </div>
       <div class="form-field">
         <label class="field-label">Certification (PDF ou lien)</label>
