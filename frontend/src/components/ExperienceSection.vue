@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, reactive } from 'vue'
 import { useAdmin } from '../composables/useAdmin'
+import { useI18n } from '../composables/useI18n'
 import EditModal from './EditModal.vue'
 import { ApiService } from '../services/api.service'
 
@@ -18,6 +19,7 @@ interface Experience {
 const props = defineProps<{ experiences: Experience[] }>()
 
 const { adminMode } = useAdmin()
+const { t } = useI18n()
 const saving = ref(false)
 const localItems = ref<Experience[]>([...props.experiences])
 
@@ -76,7 +78,7 @@ async function deleteItem() {
   <section v-reveal.stagger class="section" id="experiences">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">Expériences</h2>
+        <h2 class="section-title">{{ t('Expériences') }}</h2>
         <div class="section-divider"></div>
         <button v-if="adminMode" class="btn-add" @click="openAdd">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -92,9 +94,9 @@ async function deleteItem() {
           <div class="timeline-card card">
             <div class="timeline-header">
               <div>
-                <a v-if="exp.company_url" :href="exp.company_url" class="company-name" target="_blank" rel="noopener noreferrer">{{ exp.company }}</a>
-                <span v-else class="company-name">{{ exp.company }}</span>
-                <p class="role">{{ exp.role }}</p>
+                <a v-if="exp.company_url" :href="exp.company_url" class="company-name" target="_blank" rel="noopener noreferrer">{{ t(exp.company) }}</a>
+                <span v-else class="company-name">{{ t(exp.company) }}</span>
+                <p class="role">{{ t(exp.role) }}</p>
               </div>
               <div class="status-block">
                 <span :class="['tag', exp.status === 'Terminé' ? 'tag-success' : 'tag-warning']">
@@ -104,10 +106,10 @@ async function deleteItem() {
                   <svg v-else width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="spin">
                     <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
                   </svg>
-                  {{ exp.status }}
+                  {{ t(exp.status) }}
                 </span>
-                <span class="date">{{ exp.start_date }}</span>
-                <span v-if="exp.duration" class="duration">{{ exp.duration }}</span>
+                <span class="date">{{ t(exp.start_date) }}</span>
+                <span v-if="exp.duration" class="duration">{{ t(exp.duration) }}</span>
                 <button v-if="adminMode" class="item-edit-btn" @click="openEdit(exp)" title="Modifier">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
@@ -116,7 +118,7 @@ async function deleteItem() {
                 </button>
               </div>
             </div>
-            <p v-if="exp.details" class="timeline-details">{{ exp.details }}</p>
+            <p v-if="exp.details" class="timeline-details">{{ t(exp.details) }}</p>
           </div>
         </div>
       </div>

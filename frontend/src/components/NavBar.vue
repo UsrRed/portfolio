@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useAdmin } from '../composables/useAdmin'
+import { useI18n } from '../composables/useI18n'
 
 defineProps<{ name: string }>()
 
@@ -9,6 +10,7 @@ const scrolled = ref(false)
 const progress = ref(0)
 const activeSection = ref('#presentation')
 const { isAdminAvailable, adminMode, toggleAdminMode } = useAdmin()
+const { lang, setLang, t } = useI18n()
 
 const links = [
   { href: '#presentation', label: 'Présentation' },
@@ -56,6 +58,23 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
         <span class="brand-name">{{ name }}</span>
       </a>
 
+      <div class="lang-switch" role="group" aria-label="Langue / Language">
+        <button :class="{ active: lang === 'fr' }" :aria-pressed="lang === 'fr'" lang="fr" title="Français" aria-label="Français" @click="setLang('fr')">
+          <svg viewBox="0 0 60 40" aria-hidden="true">
+            <path fill="#fff" d="M0 0h60v40H0z"/><path fill="#0055a4" d="M0 0h20v40H0z"/><path fill="#ef4135" d="M40 0h20v40H40z"/>
+          </svg>
+        </button>
+        <button :class="{ active: lang === 'en' }" :aria-pressed="lang === 'en'" lang="en" title="English" aria-label="English" @click="setLang('en')">
+          <svg viewBox="0 0 60 40" aria-hidden="true">
+            <path fill="#012169" d="M0 0h60v40H0z"/>
+            <path stroke="#fff" stroke-width="8" d="m0 0 60 40M60 0 0 40"/>
+            <path stroke="#c8102e" stroke-width="3" d="m0 0 60 40M60 0 0 40"/>
+            <path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/>
+            <path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/>
+          </svg>
+        </button>
+      </div>
+
       <button
         class="hamburger"
         :class="{ open: menuOpen }"
@@ -74,16 +93,16 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
             :href="link.href"
             :class="{ active: activeSection === link.href }"
             @click="menuOpen = false"
-          ><span class="link-num">0{{ i }}.</span>{{ link.label }}</a>
+          ><span class="link-num">0{{ i }}.</span>{{ t(link.label) }}</a>
         </li>
         <li>
-          <button class="cv-btn" @click="printCv" title="Enregistrer le CV en PDF (Ctrl+P)">
+          <button class="cv-btn" @click="printCv" :title="t('Enregistrer le CV en PDF (Ctrl+P)')">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
               <polyline points="7 10 12 15 17 10"/>
               <line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
-            CV (PDF)
+            {{ t('CV (PDF)') }}
           </button>
         </li>
         <li v-if="isAdminAvailable">
@@ -170,8 +189,41 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   box-shadow: 0 2px 12px rgba(var(--primary-rgb), 0.35);
 }
 
+.lang-switch {
+  display: flex;
+  gap: 0.15rem;
+  order: 1;
+  margin-left: 0.75rem;
+}
+
+.lang-switch button {
+  display: flex;
+  padding: 0.4rem 0.25rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  opacity: 0.4;
+  transition: var(--transition);
+}
+
+.lang-switch button:hover,
+.lang-switch button.active {
+  opacity: 1;
+}
+
+.lang-switch svg {
+  width: 24px;
+  height: 16px;
+  border-radius: 3px;
+}
+
+.lang-switch button.active svg {
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
 .navbar-links {
   display: flex;
+  margin-left: auto;
   align-items: center;
   gap: 0.25rem;
   list-style: none;
@@ -304,15 +356,20 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   transform: translateY(-7px) rotate(-45deg);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
   .brand-name {
     display: none;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .brand-name {
     display: inline;
+  }
+
+  .lang-switch {
+    order: 0;
+    margin: 0 1rem 0 auto;
   }
 
   .hamburger {
@@ -321,6 +378,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
   .navbar-links {
     display: none;
+    margin-left: 0;
     position: absolute;
     top: 100%;
     left: 0;

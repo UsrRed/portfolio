@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, reactive } from 'vue'
 import { useAdmin } from '../composables/useAdmin'
+import { useI18n } from '../composables/useI18n'
 import EditModal from './EditModal.vue'
 import DetailModal from './DetailModal.vue'
 import ImageUploadField from './ImageUploadField.vue'
@@ -24,6 +25,7 @@ interface Domain {
 const props = defineProps<{ domains: Domain[] }>()
 
 const { adminMode } = useAdmin()
+const { t } = useI18n()
 const selected = ref<Skill | null>(null)
 const saving = ref(false)
 
@@ -147,7 +149,7 @@ function deleteLabel(): string | undefined {
   <section v-reveal.stagger class="section" id="competences">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">Compétences</h2>
+        <h2 class="section-title">{{ t('Compétences') }}</h2>
         <div class="section-divider"></div>
         <button v-if="adminMode" class="btn-add" @click="openAddDomain">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -160,7 +162,7 @@ function deleteLabel(): string | undefined {
       <div class="domains">
         <div v-for="domain in localDomains.filter(d => d.skills?.length || adminMode)" :key="domain.id" class="domain-block">
           <div class="domain-name-row">
-            <h3 class="domain-name">{{ domain.name }}</h3>
+            <h3 class="domain-name">{{ t(domain.name) }}</h3>
             <div v-if="adminMode" class="domain-actions">
               <button class="icon-btn" @click="openAddSkill(domain.id)" title="Ajouter une compétence">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -186,11 +188,11 @@ function deleteLabel(): string | undefined {
               @click="openDetails(skill)"
               @keydown.enter.prevent="openDetails(skill)"
               @keydown.space.prevent="openDetails(skill)"
-              :title="adminMode ? '' : 'Cliquer pour voir les détails'"
+              :title="adminMode ? '' : t('Cliquer pour voir les détails')"
             >
               <img
                 :src="skill.image_url"
-                :alt="'Logo ' + skill.name"
+                :alt="t('Logo') + ' ' + t(skill.name)"
                 class="skill-img"
                 width="52"
                 height="52"
@@ -198,7 +200,7 @@ function deleteLabel(): string | undefined {
                 decoding="async"
                 @error="($event.target as HTMLImageElement).style.display='none'"
               />
-              <p class="skill-name">{{ skill.name }}</p>
+              <p class="skill-name">{{ t(skill.name) }}</p>
               <button v-if="adminMode" class="skill-edit-btn" @click.stop="openEditSkill(skill)" title="Modifier">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
@@ -213,26 +215,26 @@ function deleteLabel(): string | undefined {
   </section>
 
   <!-- Popup de détails d'une compétence -->
-  <DetailModal v-if="selected" :title="selected.name" @close="selected = null">
+  <DetailModal v-if="selected" :title="t(selected.name)" @close="selected = null">
     <div class="skill-detail">
       <div class="skill-detail-header">
         <img
           v-if="selected.image_url"
           :src="selected.image_url"
-          :alt="'Logo ' + selected.name"
+          :alt="t('Logo') + ' ' + t(selected.name)"
           class="skill-detail-img"
           width="64"
           height="64"
           @error="($event.target as HTMLImageElement).style.display='none'"
         />
-        <h3 class="skill-detail-name">{{ selected.name }}</h3>
+        <h3 class="skill-detail-name">{{ t(selected.name) }}</h3>
       </div>
-      <p class="skill-detail-text">{{ selected.details || 'Aucun détail disponible.' }}</p>
+      <p class="skill-detail-text">{{ t(selected.details || 'Aucun détail disponible.') }}</p>
       <a v-if="selected.certification_url" :href="selected.certification_url" class="skill-cert" target="_blank" rel="noopener noreferrer">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
         </svg>
-        Voir la certification
+        {{ t('Voir la certification') }}
       </a>
     </div>
   </DetailModal>

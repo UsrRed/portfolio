@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, reactive } from 'vue'
 import { useAdmin } from '../composables/useAdmin'
+import { useI18n } from '../composables/useI18n'
 import EditModal from './EditModal.vue'
 import ImageUploadField from './ImageUploadField.vue'
 import { ApiService } from '../services/api.service'
@@ -14,6 +15,7 @@ interface Hobby {
 const props = defineProps<{ hobbies: Hobby[] }>()
 
 const { adminMode } = useAdmin()
+const { t } = useI18n()
 const saving = ref(false)
 const localItems = ref<Hobby[]>([...props.hobbies])
 
@@ -72,7 +74,7 @@ async function deleteItem() {
   <section v-reveal.stagger class="section">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">Passions</h2>
+        <h2 class="section-title">{{ t('Passions') }}</h2>
         <div class="section-divider"></div>
         <button v-if="adminMode" class="btn-add" @click="openAdd">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -85,9 +87,9 @@ async function deleteItem() {
       <div class="hobbies-grid">
         <div v-for="hobby in localItems" :key="hobby.id" class="hobby-card card stagger-item">
           <div class="hobby-img-wrap">
-            <img :src="hobby.image_url" :alt="hobby.name" class="hobby-img" width="80" height="80" loading="lazy" decoding="async" />
+            <img :src="hobby.image_url" :alt="t(hobby.name)" class="hobby-img" width="80" height="80" loading="lazy" decoding="async" />
           </div>
-          <p class="hobby-name">{{ hobby.name }}</p>
+          <p class="hobby-name">{{ t(hobby.name) }}</p>
           <button v-if="adminMode" class="item-edit-btn" @click="openEdit(hobby)" title="Modifier">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>

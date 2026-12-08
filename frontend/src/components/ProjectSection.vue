@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, reactive, computed } from 'vue'
 import { useAdmin } from '../composables/useAdmin'
+import { useI18n } from '../composables/useI18n'
 import EditModal from './EditModal.vue'
 import DetailModal from './DetailModal.vue'
 import ImageUploadField from './ImageUploadField.vue'
@@ -27,6 +28,7 @@ const props = defineProps<{ projects: Project[] }>()
 const emit = defineEmits<{ (e: 'update:projects', projects: Project[]): void }>()
 
 const { adminMode } = useAdmin()
+const { t } = useI18n()
 const saving = ref(false)
 const localProjects = ref<Project[]>([...props.projects])
 
@@ -106,7 +108,7 @@ async function deleteItem() {
   <section v-reveal.stagger class="section" id="projets">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">Projets</h2>
+        <h2 class="section-title">{{ t('Projets') }}</h2>
         <div class="section-divider"></div>
         <button v-if="adminMode || canAddProject" class="btn-add" @click="openAdd">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -125,7 +127,7 @@ async function deleteItem() {
           role="button"
           tabindex="0"
           aria-haspopup="dialog"
-          title="Cliquer pour lire le projet en entier"
+          :title="t('Cliquer pour lire le projet en entier')"
           @click="selected = project"
           @keydown.enter.prevent="selected = project"
           @keydown.space.prevent="selected = project"
@@ -139,11 +141,11 @@ async function deleteItem() {
           </button>
 
           <div v-if="project.image_url" class="project-img-wrap">
-            <img :src="project.image_url" :alt="'Aperçu du projet ' + project.title" class="project-img" width="640" height="360" loading="lazy" decoding="async" />
+            <img :src="project.image_url" :alt="t('Aperçu du projet') + ' ' + t(project.title)" class="project-img" width="640" height="360" loading="lazy" decoding="async" />
             <div class="project-overlay">
-              <p v-if="project.description" class="project-desc">{{ project.description }}</p>
+              <p v-if="project.description" class="project-desc">{{ t(project.description) }}</p>
               <span class="btn btn-primary project-link">
-                Lire la suite
+                {{ t('Lire la suite') }}
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
                 </svg>
@@ -158,11 +160,11 @@ async function deleteItem() {
             </svg>
           </div>
           <div class="project-body">
-            <h3 class="project-title">{{ project.title }}</h3>
-            <span v-if="project.period" class="tag project-period">{{ project.period }}</span>
+            <h3 class="project-title">{{ t(project.title) }}</h3>
+            <span v-if="project.period" class="tag project-period">{{ t(project.period) }}</span>
             <div v-if="project.skills_tech || project.skills_human" class="project-skills">
-              <p v-if="project.skills_tech" class="project-skills-text tech">{{ project.skills_tech }}</p>
-              <p v-if="project.skills_human" class="project-skills-text human">{{ project.skills_human }}</p>
+              <p v-if="project.skills_tech" class="project-skills-text tech">{{ t(project.skills_tech) }}</p>
+              <p v-if="project.skills_human" class="project-skills-text human">{{ t(project.skills_human) }}</p>
             </div>
           </div>
         </article>
@@ -170,28 +172,28 @@ async function deleteItem() {
     </div>
 
     <!-- Popup de lecture complète d'un projet -->
-    <DetailModal v-if="selected" :title="selected.title" @close="selected = null">
+    <DetailModal v-if="selected" :title="t(selected.title)" @close="selected = null">
       <div class="proj-detail">
         <img
           v-if="selected.image_url"
           :src="selected.image_url"
-          :alt="'Aperçu du projet ' + selected.title"
+          :alt="t('Aperçu du projet') + ' ' + t(selected.title)"
           class="proj-detail-img"
         />
         <div class="proj-detail-body">
-          <h3 class="proj-detail-title">{{ selected.title }}</h3>
-          <span v-if="selected.period" class="tag">{{ selected.period }}</span>
-          <p v-if="selected.description" class="proj-detail-text">{{ selected.description }}</p>
+          <h3 class="proj-detail-title">{{ t(selected.title) }}</h3>
+          <span v-if="selected.period" class="tag">{{ t(selected.period) }}</span>
+          <p v-if="selected.description" class="proj-detail-text">{{ t(selected.description) }}</p>
           <div v-if="selected.skills_tech" class="proj-detail-block">
-            <h4 class="proj-detail-subtitle">Compétences techniques</h4>
-            <p class="proj-detail-text muted">{{ selected.skills_tech }}</p>
+            <h4 class="proj-detail-subtitle">{{ t('Compétences techniques') }}</h4>
+            <p class="proj-detail-text muted">{{ t(selected.skills_tech) }}</p>
           </div>
           <div v-if="selected.skills_human" class="proj-detail-block">
-            <h4 class="proj-detail-subtitle">Compétences humaines</h4>
-            <p class="proj-detail-text muted">{{ selected.skills_human }}</p>
+            <h4 class="proj-detail-subtitle">{{ t('Compétences humaines') }}</h4>
+            <p class="proj-detail-text muted">{{ t(selected.skills_human) }}</p>
           </div>
           <a v-if="selected.link_url" :href="selected.link_url" class="btn btn-primary proj-detail-link" target="_blank" rel="noopener noreferrer">
-            En savoir plus
+            {{ t('En savoir plus') }}
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
               <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>

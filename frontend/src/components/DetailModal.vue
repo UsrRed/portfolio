@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted } from 'vue'
+import { useI18n } from '../composables/useI18n'
+
+const { t } = useI18n()
 
 defineProps<{ title?: string }>()
 
@@ -25,7 +28,7 @@ onUnmounted(() => {
   <Teleport to="body">
     <div class="detail-overlay" @click.self="emit('close')">
       <div class="detail-card" role="dialog" aria-modal="true" :aria-label="title">
-        <button class="detail-close" @click="emit('close')" aria-label="Fermer">
+        <button class="detail-close" @click="emit('close')" :aria-label="t('Fermer')">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
           </svg>

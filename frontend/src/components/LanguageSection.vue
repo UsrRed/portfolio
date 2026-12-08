@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, reactive } from 'vue'
 import { useAdmin } from '../composables/useAdmin'
+import { useI18n } from '../composables/useI18n'
 import EditModal from './EditModal.vue'
 import ImageUploadField from './ImageUploadField.vue'
 import { ApiService } from '../services/api.service'
@@ -16,6 +17,7 @@ interface Language {
 const props = defineProps<{ languages: Language[] }>()
 
 const { adminMode } = useAdmin()
+const { t } = useI18n()
 const saving = ref(false)
 const localItems = ref<Language[]>([...props.languages])
 
@@ -112,7 +114,7 @@ function getPercent(level: string): number {
   <section v-reveal.stagger class="section">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">Langues</h2>
+        <h2 class="section-title">{{ t('Langues') }}</h2>
         <div class="section-divider"></div>
         <button v-if="adminMode" class="btn-add" @click="openAdd">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -125,8 +127,8 @@ function getPercent(level: string): number {
       <div class="langs-grid">
         <div v-for="lang in localItems" :key="lang.id" class="lang-card card stagger-item">
           <div class="lang-header">
-            <img v-if="lang.image_url" :src="lang.image_url" :alt="'Drapeau ' + lang.name" class="lang-flag" width="44" height="32" loading="lazy" decoding="async" />
-            <h3 class="lang-name">{{ lang.name }}</h3>
+            <img v-if="lang.image_url" :src="lang.image_url" :alt="t('Drapeau') + ' ' + t(lang.name)" class="lang-flag" width="44" height="32" loading="lazy" decoding="async" />
+            <h3 class="lang-name">{{ t(lang.name) }}</h3>
             <button v-if="adminMode" class="item-edit-btn" @click="openEdit(lang)" title="Modifier">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
@@ -134,7 +136,7 @@ function getPercent(level: string): number {
               </svg>
             </button>
           </div>
-          <p class="lang-level">{{ lang.level }}</p>
+          <p class="lang-level">{{ t(lang.level) }}</p>
           <div class="lang-bar-track">
             <div class="lang-bar-fill" :style="{ width: getPercent(lang.level) + '%' }"></div>
           </div>
@@ -142,7 +144,7 @@ function getPercent(level: string): number {
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
             </svg>
-            Voir la certification
+            {{ t('Voir la certification') }}
           </a>
         </div>
       </div>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, reactive } from 'vue'
 import { useAdmin } from '../composables/useAdmin'
+import { useI18n } from '../composables/useI18n'
 import EditModal from './EditModal.vue'
 import ImageUploadField from './ImageUploadField.vue'
 import { ApiService } from '../services/api.service'
@@ -14,6 +15,7 @@ interface SoftSkill {
 const props = defineProps<{ softSkills: SoftSkill[] }>()
 
 const { adminMode } = useAdmin()
+const { t } = useI18n()
 const saving = ref(false)
 const localItems = ref<SoftSkill[]>([...props.softSkills])
 
@@ -72,7 +74,7 @@ async function deleteItem() {
   <section v-reveal.stagger class="section">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">Soft Skills</h2>
+        <h2 class="section-title">{{ t('Soft Skills') }}</h2>
         <div class="section-divider"></div>
         <button v-if="adminMode" class="btn-add" @click="openAdd">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -85,9 +87,9 @@ async function deleteItem() {
       <div class="softskills-grid">
         <div v-for="skill in localItems" :key="skill.id" class="soft-card card stagger-item">
           <div class="soft-img-wrap">
-            <img :src="skill.image_url" :alt="skill.name" class="soft-img" width="56" height="56" loading="lazy" decoding="async" />
+            <img :src="skill.image_url" :alt="t(skill.name)" class="soft-img" width="56" height="56" loading="lazy" decoding="async" />
           </div>
-          <p class="soft-name">{{ skill.name }}</p>
+          <p class="soft-name">{{ t(skill.name) }}</p>
           <button v-if="adminMode" class="item-edit-btn" @click="openEdit(skill)" title="Modifier">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>

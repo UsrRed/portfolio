@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { ref, reactive, onMounted, onUnmounted } from 'vue'
+import { ref, reactive, onMounted, onUnmounted, watch } from 'vue'
 import { useAdmin } from '../composables/useAdmin'
+import { useI18n } from '../composables/useI18n'
 import EditModal from './EditModal.vue'
 import ImageUploadField from './ImageUploadField.vue'
 import { ApiService } from '../services/api.service'
@@ -23,6 +24,7 @@ const props = defineProps<{ person: Person }>()
 const emit = defineEmits<{ 'update:person': [Person] }>()
 
 const { adminMode } = useAdmin()
+const { t } = useI18n()
 
 const showModal = ref(false)
 const saving = ref(false)
@@ -44,7 +46,7 @@ const typingDone = ref(false)
 let typingTimer: ReturnType<typeof setInterval> | undefined
 
 onMounted(() => {
-  const full = props.person.title ?? ''
+  const full = t(props.person.title)
   if (!full || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     typedTitle.value = full
     typingDone.value = true
@@ -59,6 +61,13 @@ onMounted(() => {
       typingDone.value = true
     }
   }, 45)
+})
+
+// Changement de langue (ou de titre en admin) : texte complet, sans rejouer l'effet
+watch(() => t(props.person.title), (full) => {
+  clearInterval(typingTimer)
+  typedTitle.value = full
+  typingDone.value = true
 })
 
 onUnmounted(() => clearInterval(typingTimer))
@@ -116,7 +125,7 @@ async function save() {
           {{ typedTitle }}<span class="caret" :class="{ done: typingDone }"></span>
         </p>
 
-        <p class="hero-description">{{ person.description }}</p>
+        <p class="hero-description">{{ t(person.description) }}</p>
 
         <div class="hero-facts">
           <span v-if="person.location" class="fact">
@@ -124,7 +133,7 @@ async function save() {
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
               <circle cx="12" cy="10" r="3"/>
             </svg>
-            {{ person.location }}
+            {{ t(person.location) }}
           </span>
           <span v-if="person.driver_license" class="fact">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -133,7 +142,7 @@ async function save() {
               <circle cx="5.5" cy="18.5" r="2.5"/>
               <circle cx="18.5" cy="18.5" r="2.5"/>
             </svg>
-            {{ person.driver_license }}
+            {{ t(person.driver_license) }}
           </span>
         </div>
 
@@ -143,7 +152,7 @@ async function save() {
               <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/>
               <circle cx="4" cy="4" r="2"/>
             </svg>
-            Me contacter
+            {{ t('Me contacter') }}
           </a>
           <a v-if="person.github_url" :href="person.github_url" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -151,16 +160,16 @@ async function save() {
             </svg>
             GitHub
           </a>
-          <button class="btn btn-outline" @click="printCv" title="Enregistrer le CV en PDF (Ctrl+P)">
+          <button class="btn btn-outline" @click="printCv" :title="t('Enregistrer le CV en PDF (Ctrl+P)')">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
               <polyline points="7 10 12 15 17 10"/>
               <line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
-            Télécharger le CV
+            {{ t('Télécharger le CV') }}
           </button>
           <a href="#competences" class="btn btn-ghost">
-            Voir mes compétences
+            {{ t('Voir mes compétences') }}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <line x1="5" y1="12" x2="19" y2="12"/>
               <polyline points="12 5 19 12 12 19"/>
@@ -188,7 +197,7 @@ async function save() {
           </div>
           <img
             :src="person.image_url"
-            :alt="'Portrait de ' + person.first_name + ' ' + person.last_name"
+            :alt="t('Portrait de') + ' ' + person.first_name + ' ' + person.last_name"
             class="portrait-img"
             width="320"
             height="400"

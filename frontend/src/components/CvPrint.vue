@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted } from 'vue'
+import { useI18n } from '../composables/useI18n'
+
+const { t } = useI18n()
 
 // CV imprimable : rendu uniquement via Ctrl+P / window.print()
 // (masqué à l'écran par la règle globale @media screen de style.css).
@@ -37,7 +40,7 @@ onUnmounted(() => {
 // Plafonds par section pour garantir un CV sur une seule page A4.
 const MAX_EXPERIENCES = 4
 const MAX_EDUCATIONS = 3
-const MAX_PROJECTS = 3
+const MAX_PROJECTS = 2
 
 // Les dates sont en texte libre ("2022-2023", "mars - juin 2024") :
 // on trie sur l'année la plus récente trouvée, les items "En cours" en tête.
@@ -87,43 +90,43 @@ const phoneHref = computed(() => 'tel:' + (props.data.person.phone ?? '').replac
     <main class="cv-main">
       <header class="cv-header">
         <h1 class="cv-name">{{ data.person.first_name }} <span class="cv-lastname">{{ data.person.last_name }}</span></h1>
-        <p v-if="data.person.title" class="cv-headline">{{ data.person.title }}</p>
-        <p v-if="data.person.description" class="cv-profile">{{ data.person.description }}</p>
+        <p v-if="data.person.title" class="cv-headline">{{ t(data.person.title) }}</p>
+        <p v-if="data.person.description" class="cv-profile">{{ t(data.person.description) }}</p>
       </header>
 
       <section v-if="experiences.length" class="cv-section">
-        <h2 class="cv-section-title">Expériences professionnelles</h2>
+        <h2 class="cv-section-title">{{ t('Expériences professionnelles') }}</h2>
         <article v-for="exp in experiences" :key="exp.id" class="cv-item">
           <div class="cv-item-head">
-            <h3 class="cv-item-title">{{ exp.role }}</h3>
-            <span class="cv-item-date">{{ exp.start_date }}<template v-if="exp.duration"> · {{ exp.duration }}</template></span>
+            <h3 class="cv-item-title">{{ t(exp.role) }}</h3>
+            <span class="cv-item-date">{{ t(exp.start_date) }}<template v-if="exp.duration"> · {{ t(exp.duration) }}</template></span>
           </div>
-          <p class="cv-item-sub">{{ exp.company }}</p>
-          <p v-if="exp.details" class="cv-item-details">{{ exp.details }}</p>
+          <p class="cv-item-sub">{{ t(exp.company) }}</p>
+          <p v-if="exp.details" class="cv-item-details">{{ t(exp.details) }}</p>
         </article>
       </section>
 
       <section v-if="educations.length" class="cv-section">
-        <h2 class="cv-section-title">Formations</h2>
+        <h2 class="cv-section-title">{{ t('Formations') }}</h2>
         <article v-for="edu in educations" :key="edu.id" class="cv-item">
           <div class="cv-item-head">
-            <h3 class="cv-item-title">{{ edu.degree }}</h3>
-            <span class="cv-item-date">{{ edu.start_date }}<template v-if="edu.status"> · {{ edu.status }}</template></span>
+            <h3 class="cv-item-title">{{ t(edu.degree) }}</h3>
+            <span class="cv-item-date">{{ t(edu.start_date) }}<template v-if="edu.status"> · {{ t(edu.status) }}</template></span>
           </div>
-          <p class="cv-item-sub">{{ edu.school }}</p>
-          <p v-if="edu.details" class="cv-item-details">{{ edu.details }}</p>
+          <p class="cv-item-sub">{{ t(edu.school) }}</p>
+          <p v-if="edu.details" class="cv-item-details">{{ t(edu.details) }}</p>
         </article>
       </section>
 
       <section v-if="projects.length" class="cv-section">
-        <h2 class="cv-section-title">Projets récents</h2>
+        <h2 class="cv-section-title">{{ t('Projets récents') }}</h2>
         <article v-for="proj in projects" :key="proj.id" class="cv-item">
           <div class="cv-item-head">
-            <h3 class="cv-item-title">{{ proj.title }}</h3>
-            <span class="cv-item-date">{{ proj.period }}</span>
+            <h3 class="cv-item-title">{{ t(proj.title) }}</h3>
+            <span class="cv-item-date">{{ t(proj.period) }}</span>
           </div>
-          <p v-if="proj.description" class="cv-item-details">{{ proj.description }}</p>
-          <p v-if="proj.skills_tech" class="cv-item-tech">{{ proj.skills_tech }}</p>
+          <p v-if="proj.description" class="cv-item-details">{{ t(proj.description) }}</p>
+          <p v-if="proj.skills_tech" class="cv-item-tech">{{ t(proj.skills_tech) }}</p>
         </article>
       </section>
     </main>
@@ -133,7 +136,7 @@ const phoneHref = computed(() => 'tel:' + (props.data.person.phone ?? '').replac
       <img v-if="data.person.image_url" :src="data.person.image_url" alt="" class="cv-photo" />
 
       <section class="cv-side-section">
-        <h2 class="cv-side-title">Contact</h2>
+        <h2 class="cv-side-title">{{ t('Contact') }}</h2>
         <ul class="cv-contact">
           <li v-if="data.person.email">
             <svg class="cv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" /></svg>
@@ -145,7 +148,7 @@ const phoneHref = computed(() => 'tel:' + (props.data.person.phone ?? '').replac
           </li>
           <li v-if="data.person.location">
             <svg class="cv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" /></svg>
-            <span>{{ data.person.location }}</span>
+            <span>{{ t(data.person.location) }}</span>
           </li>
           <li v-if="data.person.linkedin_url">
             <svg class="cv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z" /></svg>
@@ -157,37 +160,37 @@ const phoneHref = computed(() => 'tel:' + (props.data.person.phone ?? '').replac
           </li>
           <li v-if="data.person.driver_license">
             <svg class="cv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z" /></svg>
-            <span>{{ data.person.driver_license }}</span>
+            <span>{{ t(data.person.driver_license) }}</span>
           </li>
         </ul>
       </section>
 
       <section v-if="data.domains?.some((d: any) => d.skills?.length)" class="cv-side-section">
-        <h2 class="cv-side-title">Compétences</h2>
+        <h2 class="cv-side-title">{{ t('Compétences') }}</h2>
         <div v-for="domain in data.domains.filter((d: any) => d.skills?.length)" :key="domain.id" class="cv-domain">
-          <h3 class="cv-domain-name">{{ domain.name }}</h3>
-          <p class="cv-side-text">{{ domain.skills.map((s: any) => s.name).join(' · ') }}</p>
+          <h3 class="cv-domain-name">{{ t(domain.name) }}</h3>
+          <p class="cv-side-text">{{ domain.skills.map((s: any) => t(s.name)).join(' · ') }}</p>
         </div>
       </section>
 
       <section v-if="data.languages?.length" class="cv-side-section">
-        <h2 class="cv-side-title">Langues</h2>
+        <h2 class="cv-side-title">{{ t('Langues') }}</h2>
         <ul class="cv-lang-list">
           <li v-for="lang in data.languages" :key="lang.id">
-            <span class="cv-lang-name">{{ lang.name }}</span>
-            <span v-if="lang.level" class="cv-lang-level">{{ lang.level }}</span>
+            <span class="cv-lang-name">{{ t(lang.name) }}</span>
+            <span v-if="lang.level" class="cv-lang-level">{{ t(lang.level) }}</span>
           </li>
         </ul>
       </section>
 
       <section v-if="data.soft_skills?.length" class="cv-side-section">
-        <h2 class="cv-side-title">Savoir-être</h2>
-        <p class="cv-side-text">{{ data.soft_skills.map((s: any) => s.name).join(' · ') }}</p>
+        <h2 class="cv-side-title">{{ t('Savoir-être') }}</h2>
+        <p class="cv-side-text">{{ data.soft_skills.map((s: any) => t(s.name)).join(' · ') }}</p>
       </section>
 
       <section v-if="data.hobbies?.length" class="cv-side-section">
-        <h2 class="cv-side-title">Centres d'intérêt</h2>
-        <p class="cv-side-text">{{ data.hobbies.map((h: any) => h.name).join(' · ') }}</p>
+        <h2 class="cv-side-title">{{ t("Centres d'intérêt") }}</h2>
+        <p class="cv-side-text">{{ data.hobbies.map((h: any) => t(h.name)).join(' · ') }}</p>
       </section>
     </aside>
   </div>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, reactive } from 'vue'
 import { useAdmin } from '../composables/useAdmin'
+import { useI18n } from '../composables/useI18n'
 import EditModal from './EditModal.vue'
 import { ApiService } from '../services/api.service'
 
@@ -17,6 +18,7 @@ interface Education {
 const props = defineProps<{ educations: Education[] }>()
 
 const { adminMode } = useAdmin()
+const { t } = useI18n()
 const saving = ref(false)
 const localItems = ref<Education[]>([...props.educations])
 
@@ -75,7 +77,7 @@ async function deleteItem() {
   <section v-reveal.stagger class="section" id="formations">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">Formations</h2>
+        <h2 class="section-title">{{ t('Formations') }}</h2>
         <div class="section-divider"></div>
         <button v-if="adminMode" class="btn-add" @click="openAdd">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -91,9 +93,9 @@ async function deleteItem() {
           <div class="timeline-card card">
             <div class="timeline-header">
               <div>
-                <a v-if="edu.school_url" :href="edu.school_url" class="school-name" target="_blank" rel="noopener noreferrer">{{ edu.school }}</a>
-                <span v-else class="school-name">{{ edu.school }}</span>
-                <p class="degree">{{ edu.degree }}</p>
+                <a v-if="edu.school_url" :href="edu.school_url" class="school-name" target="_blank" rel="noopener noreferrer">{{ t(edu.school) }}</a>
+                <span v-else class="school-name">{{ t(edu.school) }}</span>
+                <p class="degree">{{ t(edu.degree) }}</p>
               </div>
               <div class="status-block">
                 <span :class="['tag', edu.status === 'Obtenu' ? 'tag-success' : 'tag-warning']">
@@ -103,9 +105,9 @@ async function deleteItem() {
                   <svg v-else width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="spin">
                     <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
                   </svg>
-                  {{ edu.status === 'Obtenu' ? 'Obtenu' : 'En cours' }}
+                  {{ t(edu.status === 'Obtenu' ? 'Obtenu' : 'En cours') }}
                 </span>
-                <span class="date">{{ edu.start_date }}</span>
+                <span class="date">{{ t(edu.start_date) }}</span>
                 <button v-if="adminMode" class="item-edit-btn" @click="openEdit(edu)" title="Modifier">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
@@ -114,7 +116,7 @@ async function deleteItem() {
                 </button>
               </div>
             </div>
-            <p v-if="edu.details" class="timeline-details">{{ edu.details }}</p>
+            <p v-if="edu.details" class="timeline-details">{{ t(edu.details) }}</p>
           </div>
         </div>
       </div>
