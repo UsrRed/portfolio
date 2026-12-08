@@ -100,7 +100,7 @@ const { t } = useI18n()
         </a>
         <p class="footer-copy">
           <span class="footer-prompt">~$</span> {{ t('Site conçu et développé par') }}
-          <span class="gradient-text">{{ data.person.first_name }} {{ data.person.last_name }}</span>
+          <span class="gradient-text">{{ data.person.first_name }} {{ data.person.last_name }}</span>{{ t(', assisté par IA') }}
           &mdash; &copy; {{ new Date().getFullYear() }}
         </p>
       </div>

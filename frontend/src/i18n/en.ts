@@ -36,6 +36,7 @@ export const en: Record<string, string> = {
   'Profil GitHub': 'GitHub profile',
   'Me contacter sur LinkedIn': 'Contact me on LinkedIn',
   'Site conçu et développé par': 'Website designed and built by',
+  ', assisté par IA': ', with AI assistance',
   'En cours': 'In progress',
   'Terminé': 'Completed',
   'Obtenu': 'Obtained',
