@@ -185,7 +185,6 @@ async function save() {
             <span class="bar-dot bar-dot--red"></span>
             <span class="bar-dot bar-dot--yellow"></span>
             <span class="bar-dot bar-dot--green"></span>
-            <span class="bar-file">{{ person.first_name.toLowerCase() }}.jpg</span>
           </div>
           <img
             :src="person.image_url"
@@ -509,13 +508,6 @@ async function save() {
 .bar-dot--red { background: #f87171; }
 .bar-dot--yellow { background: #fbbf24; }
 .bar-dot--green { background: #34d399; }
-
-.bar-file {
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--text-dim);
-}
 
 .portrait-img {
   width: 100%;

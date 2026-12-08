@@ -13,7 +13,7 @@
 
 ## Types (JSON)
 - Person: id, first_name, last_name, driver_license, location, title, description, linkedin_url, github_url, image_url, email, phone
-- Domain: id, name, skills[]; Skill: id, domain_id, name, image_url, details
+- Domain: id, name, skills[]; Skill: id, domain_id, name, image_url, details, certification_url
 - Language: id, name, level, image_url, certification_url
 - Hobby / SoftSkill: id, name, image_url
 - Education: id, school, school_url, degree, details, start_date, status

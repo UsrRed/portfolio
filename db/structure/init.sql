@@ -22,7 +22,9 @@ CREATE TABLE schema_migrations (
 INSERT INTO schema_migrations (filename) VALUES
     ('migration_2026-07-14_outils_vers_competences.sql'),
     ('migration_2026-07-14_person_email_phone.sql'),
-    ('migration_2026-11-14_sans_naissance_github_ekipeo.sql');
+    ('migration_2026-11-14_sans_naissance_github_ekipeo.sql'),
+    ('migration_2026-12-08_certification_competence.sql'),
+    ('migration_2026-12-08_reseaux_securises.sql');
 
 -- Create Person table
 CREATE TABLE person (
@@ -54,7 +56,8 @@ CREATE TABLE skill (
     domain_id INTEGER REFERENCES domain(id) ON DELETE CASCADE,
     name VARCHAR(100) NOT NULL,
     image_url VARCHAR(255),
-    details TEXT
+    details TEXT,
+    certification_url VARCHAR(255)
 );
 
 -- Create Language table
@@ -153,7 +156,7 @@ INSERT INTO skill (domain_id, name, image_url, details) VALUES
 -- Skills: Compétences réseaux
 INSERT INTO skill (domain_id, name, image_url, details) VALUES
 ((SELECT id FROM domain WHERE name='Compétences réseaux'), 'Gestion des identités et des accès', '/images/active_directory.png', 'Administration d''utilisateurs avec Microsoft Entra ID et Active Directory, réalisée lors de travaux pratiques et de la mise en place des badges multifonctions'),
-((SELECT id FROM domain WHERE name='Compétences réseaux'), 'Conception de réseaux sécurisés', '/images/Cisco-Packet-Tracer.webp', 'Réalisation de plusieurs projets de réseaux sécurisés avec Cisco Packet Tracer'),
+((SELECT id FROM domain WHERE name='Compétences réseaux'), 'Conception de réseaux sécurisés', '/images/reseau-securise.svg', 'Conception et mise en place de réseaux sécurisés, au BUT Réseaux et Télécommunications comme en entreprise : routeurs, switchs, pare-feu'),
 ((SELECT id FROM domain WHERE name='Compétences réseaux'), 'Administration Linux', '/images/linux.png', 'Bonnes bases de bash, distributions étudiées : Ubuntu, CentOS, Debian et Kali'),
 ((SELECT id FROM domain WHERE name='Compétences réseaux'), 'Administration Windows', '/images/windows.png', 'Administration de serveurs sur Windows / configuration de clés de registre et de l''authentification durant la mise en place des badges'),
 ((SELECT id FROM domain WHERE name='Compétences réseaux'), 'Configuration de téléphonie', '/images/telephone.png', 'Configuration de téléphone analogique et VoIP'),

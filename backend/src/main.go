@@ -45,11 +45,12 @@ type Domain struct {
 }
 
 type Skill struct {
-	ID       int    `json:"id"`
-	DomainID int    `json:"domain_id"`
-	Name     string `json:"name"`
-	ImageURL string `json:"image_url,omitempty"`
-	Details  string `json:"details,omitempty"`
+	ID               int    `json:"id"`
+	DomainID         int    `json:"domain_id"`
+	Name             string `json:"name"`
+	ImageURL         string `json:"image_url,omitempty"`
+	Details          string `json:"details,omitempty"`
+	CertificationURL string `json:"certification_url,omitempty"`
 }
 
 type Language struct {
@@ -677,8 +678,8 @@ func skillsHandler(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		err := db.QueryRow(
-			"INSERT INTO skill (domain_id, name, image_url, details) VALUES ($1, $2, $3, $4) RETURNING id",
-			s.DomainID, s.Name, s.ImageURL, s.Details,
+			"INSERT INTO skill (domain_id, name, image_url, details, certification_url) VALUES ($1, $2, $3, $4, $5) RETURNING id",
+			s.DomainID, s.Name, s.ImageURL, s.Details, s.CertificationURL,
 		).Scan(&s.ID)
 		if err != nil {
 			log.Printf("Error creating skill: %v", err)
@@ -704,8 +705,8 @@ func skillsHandler(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		if _, err := db.Exec(
-			"UPDATE skill SET domain_id=$1, name=$2, image_url=$3, details=$4 WHERE id=$5",
-			s.DomainID, s.Name, s.ImageURL, s.Details, id,
+			"UPDATE skill SET domain_id=$1, name=$2, image_url=$3, details=$4, certification_url=$5 WHERE id=$6",
+			s.DomainID, s.Name, s.ImageURL, s.Details, s.CertificationURL, id,
 		); err != nil {
 			log.Printf("Error updating skill: %v", err)
 			http.Error(w, "Database error", http.StatusInternalServerError)
@@ -1182,13 +1183,13 @@ func fetchPortfolioData() (*PortfolioData, error) {
 		if err := domainRows.Scan(&d.ID, &d.Name); err != nil {
 			return nil, err
 		}
-		skillRows, err := db.Query("SELECT id, domain_id, name, COALESCE(image_url, ''), COALESCE(details, '') FROM skill WHERE domain_id = $1 ORDER BY id ASC", d.ID)
+		skillRows, err := db.Query("SELECT id, domain_id, name, COALESCE(image_url, ''), COALESCE(details, ''), COALESCE(certification_url, '') FROM skill WHERE domain_id = $1 ORDER BY id ASC", d.ID)
 		if err != nil {
 			return nil, err
 		}
 		for skillRows.Next() {
 			var s Skill
-			if err := skillRows.Scan(&s.ID, &s.DomainID, &s.Name, &s.ImageURL, &s.Details); err != nil {
+			if err := skillRows.Scan(&s.ID, &s.DomainID, &s.Name, &s.ImageURL, &s.Details, &s.CertificationURL); err != nil {
 				skillRows.Close()
 				return nil, err
 			}

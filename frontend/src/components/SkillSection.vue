@@ -12,6 +12,7 @@ interface Skill {
   name: string
   image_url: string
   details: string
+  certification_url?: string
 }
 
 interface Domain {
@@ -56,7 +57,7 @@ function openEditSkill(skill: Skill) {
 }
 
 function openAddSkill(domainId: number) {
-  Object.assign(form, { domain_id: domainId, name: '', image_url: '', details: '' })
+  Object.assign(form, { domain_id: domainId, name: '', image_url: '', details: '', certification_url: '' })
   modal.value = { type: 'addSkill', domainId }
 }
 
@@ -227,6 +228,12 @@ function deleteLabel(): string | undefined {
         <h3 class="skill-detail-name">{{ selected.name }}</h3>
       </div>
       <p class="skill-detail-text">{{ selected.details || 'Aucun détail disponible.' }}</p>
+      <a v-if="selected.certification_url" :href="selected.certification_url" class="skill-cert" target="_blank" rel="noopener noreferrer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        Voir la certification
+      </a>
     </div>
   </DetailModal>
 
@@ -263,6 +270,10 @@ function deleteLabel(): string | undefined {
         <div class="form-field">
           <label class="field-label">Détails</label>
           <textarea class="field-input field-textarea" v-model="form.details" rows="3" placeholder="Description de la compétence…"></textarea>
+        </div>
+        <div class="form-field">
+          <label class="field-label">Certification (lien)</label>
+          <input class="field-input" v-model="form.certification_url" placeholder="https://…" />
         </div>
         <ImageUploadField v-model="form.image_url" label="Image" :search-query="form.name" :aspect="1" />
       </template>
@@ -516,5 +527,22 @@ function deleteLabel(): string | undefined {
   .skills-grid {
     grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
   }
+}
+
+.skill-cert {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--warning);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.skill-cert:hover {
+  color: var(--text);
+  gap: 0.6rem;
 }
 </style>
