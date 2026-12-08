@@ -154,8 +154,8 @@ export const en: Record<string, string> = {
   'Apprenti technicien réseau': 'Apprentice network technician',
   'Relation client et support téléphonique. Gestion et supervision de réseaux.': 'Customer relations and phone support. Network management and monitoring.',
   "Apprenti chargé d'affaires": 'Apprentice project manager',
-  'Professionnalisation. Gestion de projet. Déploiement de supports réseaux. Spécialisé dans le réseau FTTO. Relation aux clients.':
-    'Professional training. Project management. Deployment of network infrastructure. Specialised in FTTO (fibre to the office) networks. Customer relations.',
+  'Gestion de projet. Déploiement de supports réseaux. Spécialisé dans le réseau FTTO. Relation aux clients.':
+    'Project management. Deployment of network infrastructure. Specialised in FTTO (fibre to the office) networks. Customer relations.',
   '3 ans': '3 years',
   '1 an': '1 year',
   '3 mois': '3 months',

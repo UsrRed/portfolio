@@ -25,7 +25,8 @@ INSERT INTO schema_migrations (filename) VALUES
     ('migration_2026-11-14_sans_naissance_github_ekipeo.sql'),
     ('migration_2026-12-08_certification_competence.sql'),
     ('migration_2026-12-08_reseaux_securises.sql'),
-    ('migration_2026-12-08_reseaux_securises_vlan.sql');
+    ('migration_2026-12-08_reseaux_securises_vlan.sql'),
+    ('migration_2026-12-08_orange_sans_professionnalisation.sql');
 
 -- Create Person table
 CREATE TABLE person (
@@ -200,7 +201,7 @@ INSERT INTO education (person_id, school, school_url, degree, details, start_dat
 
 -- Experience
 INSERT INTO experience (person_id, company, company_url, role, details, start_date, duration, status) VALUES 
-(1, 'Orange', 'https://www.orange.fr', 'Apprenti chargé d''affaires', 'Professionnalisation. Déploiement de supports réseaux. Spécialisé dans le réseau FTTO. Relation aux clients.', '2022-2023', '1 an', 'Terminé'),
+(1, 'Orange', 'https://www.orange.fr', 'Apprenti chargé d''affaires', 'Déploiement de supports réseaux. Spécialisé dans le réseau FTTO. Relation aux clients.', '2022-2023', '1 an', 'Terminé'),
 (1, 'E-kipeo', 'https://www.e-kipeo.com/', 'Apprenti technicien réseau', 'Relation client et support téléphonique. Gestion et supervision de réseaux.', '2023', '2 mois - Fermeture de site', 'Terminé'),
 (1, 'Ermeto', 'https://senior-ermeto.fr/', 'Stagiaire technicien informatique', 'Gestion de projets. Mise en place de badges multifonctions. Création d''un site web catalogue. Mise en conformité et rédaction de la procédure de gestion de l''Active Directory.', '2024', '3 mois', 'En cours');
 
