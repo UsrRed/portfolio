@@ -170,6 +170,9 @@ func main() {
 	}
 
 	http.HandleFunc("/api/get-data", getDataHandler)
+	http.HandleFunc("/api/page", pageHandler)
+	http.HandleFunc("/api/page/en", pageHandler)
+	http.HandleFunc("/api/llms.txt", llmsHandler)
 
 	adminEnabled = os.Getenv("ENABLE_ADMIN") == "true"
 

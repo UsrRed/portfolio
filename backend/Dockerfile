@@ -8,8 +8,10 @@ COPY go.mod go.sum* ./
 RUN go mod download
 
 COPY ./src ./src
+# Traductions et métadonnées partagées avec le site (additional_contexts du compose)
+COPY --from=i18n en.json seo.json ./src/
 
-RUN CGO_ENABLED=0 GOOS=linux go build -o /portfolio-api ./src/main.go
+RUN CGO_ENABLED=0 GOOS=linux go build -o /portfolio-api ./src
 
 FROM alpine:latest
 

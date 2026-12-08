@@ -1,0 +1,176 @@
+{
+  "fr": {
+    "url": "https://yohann.denoyelle.eu/",
+    "locale": "fr_FR",
+    "title": "Yohann Denoyelle — Cybersécurité, EPITA | Portfolio",
+    "description": "Yohann Denoyelle, étudiant ingénieur en cybersécurité à EPITA et apprenti développeur fullstack chez Diji. Recherche un stage à l'étranger pour l'été 2027.",
+    "structuredData": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://yohann.denoyelle.eu/#website",
+          "url": "https://yohann.denoyelle.eu/",
+          "name": "Yohann Denoyelle",
+          "inLanguage": [
+            "fr",
+            "en"
+          ]
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://yohann.denoyelle.eu/",
+          "url": "https://yohann.denoyelle.eu/",
+          "name": "Yohann Denoyelle — Cybersécurité, EPITA | Portfolio",
+          "inLanguage": "fr",
+          "isPartOf": {
+            "@id": "https://yohann.denoyelle.eu/#website"
+          },
+          "mainEntity": {
+            "@type": "Person",
+            "@id": "https://yohann.denoyelle.eu/#person",
+            "name": "Yohann Denoyelle",
+            "givenName": "Yohann",
+            "familyName": "Denoyelle",
+            "url": "https://yohann.denoyelle.eu/",
+            "image": "https://yohann.denoyelle.eu/images/yohann-denoyelle.jpg",
+            "jobTitle": "Étudiant ingénieur en cybersécurité",
+            "description": "Yohann Denoyelle, étudiant ingénieur en cybersécurité à EPITA et apprenti développeur fullstack chez Diji. Recherche un stage à l'étranger pour l'été 2027.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Paris",
+              "addressCountry": "FR"
+            },
+            "affiliation": {
+              "@type": "CollegeOrUniversity",
+              "name": "EPITA",
+              "url": "https://www.epita.fr/"
+            },
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Diji",
+              "url": "https://www.diji.fr/"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "IUT de Blois",
+              "url": "https://iut-blois.univ-tours.fr/"
+            },
+            "hasCredential": {
+              "@type": "EducationalOccupationalCredential",
+              "name": "Certification OSINT",
+              "url": "https://permis-osint.fr/verifier/OZ-2026-K825AX"
+            },
+            "knowsAbout": [
+              "Cybersécurité",
+              "Test d'intrusion",
+              "Reverse engineering",
+              "Forensic Windows",
+              "OSINT",
+              "Sécurité web",
+              "Réseaux sécurisés",
+              "Administration système",
+              "Développement fullstack"
+            ],
+            "knowsLanguage": [
+              "fr",
+              "en",
+              "es"
+            ],
+            "sameAs": [
+              "https://fr.linkedin.com/in/denoyelle",
+              "https://github.com/UsrRed"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "en": {
+    "url": "https://yohann.denoyelle.eu/en",
+    "locale": "en_US",
+    "title": "Yohann Denoyelle — Cybersecurity, EPITA | Portfolio",
+    "description": "Yohann Denoyelle, cybersecurity engineering student at EPITA and apprentice full-stack developer at Diji. Looking for an internship abroad in summer 2027.",
+    "structuredData": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://yohann.denoyelle.eu/#website",
+          "url": "https://yohann.denoyelle.eu/",
+          "name": "Yohann Denoyelle",
+          "inLanguage": [
+            "fr",
+            "en"
+          ]
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://yohann.denoyelle.eu/en",
+          "url": "https://yohann.denoyelle.eu/en",
+          "name": "Yohann Denoyelle — Cybersecurity, EPITA | Portfolio",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://yohann.denoyelle.eu/#website"
+          },
+          "mainEntity": {
+            "@type": "Person",
+            "@id": "https://yohann.denoyelle.eu/#person",
+            "name": "Yohann Denoyelle",
+            "givenName": "Yohann",
+            "familyName": "Denoyelle",
+            "url": "https://yohann.denoyelle.eu/",
+            "image": "https://yohann.denoyelle.eu/images/yohann-denoyelle.jpg",
+            "jobTitle": "Cybersecurity engineering student",
+            "description": "Yohann Denoyelle, cybersecurity engineering student at EPITA and apprentice full-stack developer at Diji. Looking for an internship abroad in summer 2027.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Paris",
+              "addressCountry": "FR"
+            },
+            "affiliation": {
+              "@type": "CollegeOrUniversity",
+              "name": "EPITA",
+              "url": "https://www.epita.fr/"
+            },
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Diji",
+              "url": "https://www.diji.fr/"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "IUT de Blois",
+              "url": "https://iut-blois.univ-tours.fr/"
+            },
+            "hasCredential": {
+              "@type": "EducationalOccupationalCredential",
+              "name": "OSINT certification",
+              "url": "https://permis-osint.fr/verifier/OZ-2026-K825AX"
+            },
+            "knowsAbout": [
+              "Cybersecurity",
+              "Penetration testing",
+              "Reverse engineering",
+              "Windows forensics",
+              "OSINT",
+              "Web security",
+              "Secure networks",
+              "System administration",
+              "Full-stack development"
+            ],
+            "knowsLanguage": [
+              "fr",
+              "en",
+              "es"
+            ],
+            "sameAs": [
+              "https://fr.linkedin.com/in/denoyelle",
+              "https://github.com/UsrRed"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

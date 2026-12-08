@@ -48,7 +48,7 @@ export function obfuscation(): Plugin {
           stringArray: true,
           stringArrayThreshold: 1,
           stringArrayEncoding: ['base64'],
-          transformObjectKeys: true, // les clés de i18n/en.ts sont des textes du site
+          transformObjectKeys: true, // les clés de i18n/en.json sont des textes du site
         }).getObfuscatedCode()
       }
     },

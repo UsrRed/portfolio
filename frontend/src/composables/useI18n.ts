@@ -1,14 +1,25 @@
 import { ref, watchEffect } from 'vue'
-import { descriptionTag } from '../head'
-import { en } from '../i18n/en'
+import { updateHead } from '../head'
+import dictionary from '../i18n/en.json'
 
 export type Lang = 'fr' | 'en'
 
 const STORAGE_KEY = 'lang'
 
-// Choix mémorisé du visiteur, sinon langue du navigateur : français → fr,
-// toute autre langue → anglais.
+// Traductions anglaises, indexées par le texte français exact (interface ET
+// contenu de la base). Un texte absent s'affiche en français : après une
+// modification de contenu dans l'admin, mettre à jour la clé correspondante
+// (en dev, la console signale les textes sans traduction).
+// L'API lit le même fichier pour la page servie aux robots.
+const en: Record<string, string> = dictionary
+
+// /en est toujours en anglais. Ailleurs : choix mémorisé du visiteur, sinon
+// langue du navigateur (français → fr, toute autre langue → anglais).
+// Googlebot se présente en anglais : sans exception, « / » serait indexée en
+// anglais et la version française ne le serait jamais.
 function initialLang(): Lang {
+  if (location.pathname === '/en') return 'en'
+  if (/Googlebot|Google-InspectionTool/i.test(navigator.userAgent)) return 'fr'
   try {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (saved === 'fr' || saved === 'en') return saved
@@ -20,27 +31,12 @@ function initialLang(): Lang {
 
 const lang = ref<Lang>(initialLang())
 
-const head = {
-  fr: {
-    title: 'Yohann Denoyelle — Réseaux & Télécommunications | Portfolio',
-    description:
-      'Portfolio de Yohann Denoyelle, étudiant en BUT Réseaux & Télécommunications : compétences en réseaux, cybersécurité et développement, projets, formations et expériences. CV téléchargeable en PDF.',
-  },
-  en: {
-    title: 'Yohann Denoyelle — Networks & Telecommunications | Portfolio',
-    description:
-      'Portfolio of Yohann Denoyelle, cybersecurity engineering student: skills in networks, cybersecurity and development, projects, education and experience. Résumé available as a PDF.',
-  },
-}
-
-watchEffect(() => {
-  document.documentElement.lang = lang.value
-  document.title = head[lang.value].title
-  descriptionTag.content = head[lang.value].description
-})
+watchEffect(() => updateHead(lang.value))
 
 function setLang(value: Lang) {
   lang.value = value
+  // Quitter /en, qui imposerait l'anglais au prochain chargement
+  if (value === 'fr' && location.pathname === '/en') history.replaceState(history.state, '', '/' + location.hash)
   try {
     localStorage.setItem(STORAGE_KEY, value)
   } catch {

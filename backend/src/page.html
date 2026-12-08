@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="{{.Lang}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{.SEO.Title}}</title>
+<meta name="description" content="{{.SEO.Description}}">
+<meta name="author" content="Yohann Denoyelle">
+<link rel="canonical" href="{{.SEO.URL}}">
+<link rel="alternate" hreflang="fr" href="{{abs "/"}}">
+<link rel="alternate" hreflang="en" href="{{abs "/en"}}">
+<link rel="alternate" hreflang="x-default" href="{{abs "/"}}">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Yohann Denoyelle">
+<meta property="og:title" content="{{.SEO.Title}}">
+<meta property="og:description" content="{{.SEO.Description}}">
+<meta property="og:url" content="{{.SEO.URL}}">
+<meta property="og:locale" content="{{.SEO.Locale}}">
+<meta property="og:image" content="{{abs "/images/apercu.jpg"}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{{.SEO.StructuredData}}</script>
+</head>
+<body>
+<header>
+<h1>{{.Person.FirstName}} {{.Person.LastName}}</h1>
+<p>{{t .Person.Title}}{{with .Person.Location}} — {{t .}}{{end}}</p>
+<p>{{t .Person.Description}}</p>
+<p>{{with .Person.LinkedinURL}}<a href="{{.}}">LinkedIn</a>{{end}} {{with .Person.GithubURL}}<a href="{{.}}">GitHub</a>{{end}}</p>
+<p><a href="/" hreflang="fr">Français</a> <a href="/en" hreflang="en">English</a></p>
+</header>
+<main>
+<h2>{{t "Compétences"}}</h2>
+{{range .Domains}}{{if .Skills}}<h3>{{t .Name}}</h3>
+<ul>
+{{range .Skills}}<li><strong>{{t .Name}}</strong>{{with .Details}} : {{t .}}{{end}}{{with .CertificationURL}} (<a href="{{abs .}}">{{t "Voir la certification"}}</a>){{end}}</li>
+{{end}}</ul>
+{{end}}{{end}}<h2>{{t "Langues"}}</h2>
+<ul>
+{{range .Languages}}<li>{{t .Name}}{{with .Level}} : {{t .}}{{end}}{{with .CertificationURL}} (<a href="{{abs .}}">{{t "Voir la certification"}}</a>){{end}}</li>
+{{end}}</ul>
+<h2>{{t "Passions"}}</h2>
+<ul>{{range .Hobbies}}<li>{{t .Name}}</li>{{end}}</ul>
+<h2>{{t "Soft Skills"}}</h2>
+<ul>{{range .SoftSkills}}<li>{{t .Name}}</li>{{end}}</ul>
+<h2>{{t "Formations"}}</h2>
+{{range .Educations}}<h3>{{t .Degree}} — {{if .SchoolURL}}<a href="{{.SchoolURL}}">{{t .School}}</a>{{else}}{{t .School}}{{end}}</h3>
+<p>{{t .StartDate}}{{with .Status}} ({{t .}}){{end}}</p>
+<p>{{t .Details}}</p>
+{{end}}<h2>{{t "Expériences"}}</h2>
+{{range .Experiences}}<h3>{{t .Role}} — {{if .CompanyURL}}<a href="{{.CompanyURL}}">{{t .Company}}</a>{{else}}{{t .Company}}{{end}}</h3>
+<p>{{t .StartDate}}{{with .Duration}}, {{t .}}{{end}}{{with .Status}} ({{t .}}){{end}}</p>
+<p>{{t .Details}}</p>
+{{end}}<h2>{{t "Projets"}}</h2>
+{{range .Projects}}<h3>{{t .Title}}{{with .Period}} ({{t .}}){{end}}</h3>
+<p>{{t .Description}}</p>
+{{with .SkillsTech}}<p>{{t "Compétences techniques"}} : {{t .}}</p>
+{{end}}{{with .SkillsHuman}}<p>{{t "Compétences humaines"}} : {{t .}}</p>
+{{end}}{{end}}</main>
+</body>
+</html>

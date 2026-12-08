@@ -1,0 +1,36 @@
+# {{.Person.FirstName}} {{.Person.LastName}}
+
+> {{en .Person.Description}}
+
+{{en .Person.Title}}, {{.Person.Location}}.
+
+Français : {{.Person.Description}}
+
+## Links
+
+- [Portfolio (français)](https://yohann.denoyelle.eu/)
+- [Portfolio (English)](https://yohann.denoyelle.eu/en)
+{{with .Person.LinkedinURL}}- [LinkedIn]({{.}}): contact
+{{end}}{{with .Person.GithubURL}}- [GitHub]({{.}})
+{{end}}
+## Experience
+{{range .Experiences}}
+- {{en .Role}}, {{.Company}} ({{en .StartDate}}): {{en .Details}}{{end}}
+
+## Education
+{{range .Educations}}
+- {{en .Degree}}, {{en .School}} ({{en .StartDate}}): {{en .Details}}{{end}}
+
+## Skills
+{{range .Domains}}{{if .Skills}}
+### {{en .Name}}
+{{range .Skills}}
+- {{en .Name}}: {{en .Details}}{{with .CertificationURL}} ([certification]({{.}})){{end}}{{end}}
+{{end}}{{end}}
+## Languages
+{{range .Languages}}
+- {{en .Name}}: {{en .Level}}{{end}}
+
+## Projects
+{{range .Projects}}
+- {{en .Title}} ({{en .Period}}): {{en .Description}}{{end}}

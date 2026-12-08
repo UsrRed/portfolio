@@ -6,6 +6,7 @@ const router = createRouter({
     routes: [
         {
             path: '/',
+            alias: '/en',
             name: 'home',
             component: HomeView
         }
